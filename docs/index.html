@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Commerce 360° | Analytics Dashboard</title>
+<meta name="description" content="Interactive historical Brazilian e-commerce analytics: sales, geography, products, logistics and customers.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#home"><span class="brand-icon">↗</span><span>E-Commerce<span class="brand-sub">360° ANALYTICS</span></span></a>
+<nav id="navigation" aria-label="Report pages"></nav>
+<div class="sidebar-bottom"><a class="link-btn" href="https://github.com/anilbhandare302004-glitch/E-Commerce-360-Analytics" target="_blank" rel="noopener">GitHub repository ↗</a><a class="link-btn" href="https://github.com/anilbhandare302004-glitch/E-Commerce-360-Analytics/releases/tag/v1.0.0" target="_blank" rel="noopener">Download PBIX ↗</a><small>Portfolio project · Anil Bhandare</small></div>
+</aside>
+<main>
+<header class="topbar">
+<div><div class="eyebrow">OLIST / BRAZIL · 2016–2018</div><h1 id="page-title">E-Commerce 360°</h1><p id="page-subtitle"></p></div>
+<div class="filters" id="filters"><label>Year<select id="year" aria-label="Filter by year"></select></label><label>Customer state<select id="state" aria-label="Filter by customer state"></select></label><button id="reset" class="secondary">Reset</button></div>
+</header>
+<div id="scope" class="scope" role="status"></div>
+<section id="report" aria-live="polite"></section>
+<footer>Historical educational analysis · Merchandise sales exclude freight · Original data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist / Kaggle</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></footer>
+</main>
+</div>
+<noscript>This dashboard needs JavaScript to show its charts and filters.</noscript>
+</body></html>
