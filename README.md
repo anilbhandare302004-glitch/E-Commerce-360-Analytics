@@ -1,6 +1,12 @@
 # E-Commerce 360° — Sales, Logistics & Customer Intelligence
 
 An end-to-end data analytics portfolio project built with **Excel, MySQL and Power BI**, using historical Brazilian e-commerce transactions from Olist. The project transforms nine related datasets into a six-page interactive business intelligence report that helps explain sales performance, regional demand, product performance, delivery efficiency and customer behavior.
+## 🌐 Live Interactive Dashboard
+
+[Explore E-Commerce 360° Dashboard](https://anilbhandare302004-glitch.github.io/E-Commerce-360-Analytics/)
+
+Explore sales, geographical performance, product analytics, logistics and customer intelligence with interactive filters directly in your browser.
+
 ## Download Power BI Dashboard
 
 [Download the Power BI Dashboard (.pbix)](https://github.com/anilbhandare302004-glitch/E-Commerce-360-Analytics/releases/tag/v1.0.0)
