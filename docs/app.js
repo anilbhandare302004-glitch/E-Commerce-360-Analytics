@@ -72,10 +72,25 @@ function drawCanvas(canvas,c){
  }else{
  let sx=i=>pad.l+(vals.length===1?pw/2:i*pw/(vals.length-1));
  if(c.kind==='column')sx=i=>pad.l+(i+.5)*pw/vals.length;
- const step=Math.max(1,Math.ceil(vals.length/(w<450?5:8)));
- x.textAlign='center';x.fillStyle='#a6b9cf';
- vals.forEach((v,i)=>{if(i%step===0||i===vals.length-1)x.fillText(String(v[0]),sx(i),h-16)});
- if(c.kind==='column'){
+ const tickCount = Math.min(vals.length, Math.max(2, Math.floor(pw / 84) + 1));
+
+const tickIndices = new Set(
+  Array.from({length: tickCount}, (_, j) =>
+    tickCount === 1 ? 0 : Math.round(j * (vals.length - 1) / (tickCount - 1))
+  )
+);
+
+x.textAlign = 'center';
+x.fillStyle = '#a6b9cf';
+
+vals.forEach((v, i) => {
+  if (!tickIndices.has(i)) return;
+  const txt = String(v[0]);
+  const half = x.measureText(txt).width / 2;
+  const pos = Math.max(half + 2, Math.min(w - half - 2, sx(i)));
+  x.fillText(txt, pos, h - 16);
+});
+  if(c.kind==='column'){
  const bw=Math.min(45,Math.max(8,pw/vals.length*.52));vals.forEach((v,i)=>{let a=sx(i),b=sy(v[1]);x.fillStyle=c.opts.colors?.[i% c.opts.colors.length]||'#0bbbd9';x.fillRect(a-bw/2,b,bw,Math.max(0,sy(minY)-b));points.push({x:a,y:b+(sy(minY)-b)/2,r:Math.max(bw,15),label:v[0]+': '+c.format(v[1]),bounds:[a-bw/2,b,bw,sy(minY)-b]})})
  }else{
  x.beginPath();vals.forEach((v,i)=>{i?x.lineTo(sx(i),sy(v[1])):x.moveTo(sx(i),sy(v[1]))});x.strokeStyle='#0ac7eb';x.lineWidth=2.3;x.stroke();
